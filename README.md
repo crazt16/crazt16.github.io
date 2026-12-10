@@ -1,0 +1,31 @@
+# crazt16.github.io
+
+crazt의 개발자 웹사이트입니다. GitHub Pages로 https://crazt16.github.io 에 공개됩니다.
+
+## 주소
+
+| 페이지 | 주소 | 어디에 쓰나 |
+| --- | --- | --- |
+| 메인 | https://crazt16.github.io/ | Play Console 개발자 웹사이트, App Store 마케팅 URL |
+| 꼬리잡냥 | https://crazt16.github.io/kkorijapnyang/ | App Store 지원 URL |
+| 꼬리잡냥 개인정보처리방침 | https://crazt16.github.io/kkorijapnyang/privacy.html | 두 스토어의 개인정보처리방침 칸, 앱 안 링크 |
+| app-ads.txt | https://crazt16.github.io/app-ads.txt | AdMob 앱 인증 |
+
+앱 안에서 방침을 열 때 `privacy.html?lang=ko` 또는 `?lang=en`을 붙이면 그 언어로 열립니다.
+
+## 고칠 곳
+
+- 이메일: 모든 HTML의 `your-email@example.com`을 실제 주소로 바꾸기.
+  저장소 페이지에서 `.` 키를 누르면 브라우저 편집기(github.dev)가 열리고, Ctrl+Shift+H로 모든 파일을 한 번에 바꿀 수 있어요.
+- app-ads.txt: AdMob 게시자 ID를 넣고 마지막 줄 앞의 `# ` 지우기.
+- 개인정보처리방침: 온라인 랭킹 서버, 분석 도구(Firebase 등), 결제를 넣으면 내용과 시행일을 같이 고치기.
+
+## 파일
+
+- `index.html` 메인
+- `kkorijapnyang/index.html` 게임 페이지(지원)
+- `kkorijapnyang/privacy.html` 개인정보처리방침(한국어·영어)
+- `app-ads.txt` AdMob 인증 파일
+- `404.html` 없는 주소로 왔을 때
+- `assets/` 스타일, 언어 전환 스크립트, 픽셀 고양이, 글꼴(갈무리, SIL OFL 1.1)
+- `.nojekyll` GitHub Pages가 파일을 그대로 내보내게 하는 빈 파일

@@ -1,0 +1,553 @@
+/* crazt site styles
+   Pixel type (Galmuri11, designed on a 12px grid) is used only at multiples of 12px.
+   Reading text uses the system font. */
+
+@font-face {
+  font-family: "Galmuri11";
+  src: url("fonts/Galmuri11-Bold.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f2f4fa;
+  --grid: #e1e5f1;
+  --card: #ffffff;
+  --ink: #29243f;
+  --ink-soft: #57526f;
+  --shade: #cbd1e4;
+  --nyang: #ffc83a;
+  --pixel-font: "Galmuri11", system-ui, sans-serif;
+  --text-font: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  /* 3px stepped corners, like a pixel-art box */
+  --notch: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px,
+    100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font: 17px/1.75 var(--text-font);
+  word-break: keep-all;
+}
+
+main {
+  flex: 1;
+}
+
+/* Language: both languages are in the page; the inactive one is hidden. */
+html[data-lang="ko"] body [lang="en"]:not(.keep-lang),
+html[data-lang="en"] body [lang="ko"]:not(.keep-lang) {
+  display: none !important;
+}
+
+.no-js .lang-switch {
+  display: none;
+}
+
+.wrap {
+  width: min(100% - 40px, 960px);
+  margin-inline: auto;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  background: var(--nyang);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pixel {
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo:hover {
+  background: none;
+}
+
+.logo img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.lang-switch button {
+  font: 600 14px/1 var(--text-font);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 10px 12px;
+  cursor: pointer;
+  clip-path: var(--notch);
+}
+
+.lang-switch button:hover {
+  background: var(--grid);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+
+/* clip-path hides outlines, so focus shows as a fill instead */
+.lang-switch button:focus-visible {
+  outline: none;
+  background: var(--nyang);
+  color: var(--ink);
+}
+
+/* Pixel panel: ink border with stepped corners and a hard shade */
+
+.panel {
+  background: var(--card);
+  margin: 4px 12px 16px 4px;
+  padding: 28px clamp(20px, 5vw, 44px);
+  box-shadow:
+    0 -4px 0 var(--ink),
+    0 4px 0 var(--ink),
+    -4px 0 0 var(--ink),
+    4px 0 0 var(--ink),
+    8px 10px 0 var(--shade);
+}
+
+/* Game logo: ink pixel letters; 냥 in yellow with an ink outline.
+   Shadows move in whole "art pixels" (font-size / 12). */
+
+.game-logo {
+  display: inline-block;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.15;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+a.game-logo:hover {
+  background: none;
+}
+
+.game-logo .nyang {
+  color: var(--nyang);
+}
+
+.game-logo.x2 { font-size: 24px; text-shadow: 0 2px var(--shade); }
+.game-logo.x2 .nyang {
+  text-shadow:
+    2px 0 var(--ink), -2px 0 var(--ink), 0 2px var(--ink), 0 -2px var(--ink),
+    2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), -2px -2px var(--ink),
+    0 4px var(--shade);
+}
+
+.game-logo.x3 { font-size: 36px; text-shadow: 0 3px var(--shade); }
+.game-logo.x3 .nyang {
+  text-shadow:
+    3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink),
+    3px 3px var(--ink), -3px 3px var(--ink), 3px -3px var(--ink), -3px -3px var(--ink),
+    0 6px var(--shade);
+}
+
+.game-logo.x4 { font-size: 48px; text-shadow: 0 4px var(--shade); }
+.game-logo.x4 .nyang {
+  text-shadow:
+    4px 0 var(--ink), -4px 0 var(--ink), 0 4px var(--ink), 0 -4px var(--ink),
+    4px 4px var(--ink), -4px 4px var(--ink), 4px -4px var(--ink), -4px -4px var(--ink),
+    0 8px var(--shade);
+}
+
+.game-logo.x6 { font-size: 72px; text-shadow: 0 6px var(--shade); }
+.game-logo.x6 .nyang {
+  text-shadow:
+    6px 0 var(--ink), -6px 0 var(--ink), 0 6px var(--ink), 0 -6px var(--ink),
+    6px 6px var(--ink), -6px 6px var(--ink), 6px -6px var(--ink), -6px -6px var(--ink),
+    0 12px var(--shade);
+}
+
+/* Home: hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding-block: 24px 48px;
+}
+
+.wordmark {
+  font-size: 96px;
+  line-height: 1;
+  margin: 0;
+}
+
+.tagline {
+  margin: 20px 0 0;
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+/* Three cats chasing each other's tails around the game's name.
+   Each arm turns around the centre; the cat turns back the other way
+   so it stays upright, and flips to face the way it is running. */
+
+.chase {
+  --r: 128px;
+  --cy: 178px;
+  position: relative;
+  width: 336px;
+  height: 316px;
+}
+
+.chase .track {
+  position: absolute;
+  left: calc(50% - var(--r));
+  top: calc(var(--cy) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  overflow: visible;
+}
+
+.chase .track circle {
+  fill: none;
+  stroke: var(--shade);
+  stroke-width: 4;
+  stroke-dasharray: 4 8;
+}
+
+.chase .center {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  transform: translate(-50%, -50%);
+}
+
+.chase .arm {
+  --d: 0s;
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: 0;
+  height: 0;
+  animation: chase-spin 15s steps(90) infinite;
+  animation-delay: var(--d);
+}
+
+.chase .arm:nth-of-type(2) {
+  --d: -5s;
+  --a: 120deg;
+  --f: -1;
+}
+
+.chase .arm:nth-of-type(3) {
+  --d: -10s;
+  --a: 240deg;
+  --f: -1;
+}
+
+.chase .cat {
+  position: absolute;
+  left: -30px;
+  top: calc(var(--r) * -1 - 42px);
+  width: 60px;
+  height: 42px;
+  transform-origin: 50% 100%;
+  animation: chase-unspin 15s steps(90) infinite;
+  animation-delay: var(--d);
+}
+
+.chase .cat img {
+  display: block;
+  width: 60px;
+  height: 42px;
+  image-rendering: pixelated;
+  animation: chase-face 15s step-end infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes chase-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes chase-unspin {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes chase-face {
+  0% { transform: scaleX(1); }
+  25% { transform: scaleX(-1); }
+  75% { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chase .arm,
+  .chase .cat,
+  .chase .cat img {
+    animation: none;
+  }
+
+  .chase .arm { transform: rotate(var(--a, 0deg)); }
+  .chase .cat { transform: rotate(calc(var(--a, 0deg) * -1)); }
+  .chase .cat img { transform: scaleX(var(--f, 1)); }
+}
+
+/* Home: sections */
+
+.section {
+  padding-block: 20px;
+}
+
+.section-title {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.game-entry .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tag {
+  display: inline-block;
+  font: 600 13px/1 var(--text-font);
+  padding: 8px 10px;
+  background: var(--grid);
+  clip-path: var(--notch);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool h3 {
+  font: 700 20px/1.3 var(--text-font);
+  margin: 0 0 6px;
+}
+
+.tool,
+.contact {
+  max-width: 40em;
+}
+
+/* Inner pages */
+
+.page {
+  padding-block: 8px 48px;
+}
+
+.page .panel {
+  max-width: 720px;
+}
+
+.game-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.trio {
+  display: flex;
+  gap: 6px;
+}
+
+.trio img {
+  display: block;
+  width: 60px;
+  height: 42px;
+  image-rendering: pixelated;
+}
+
+.lead {
+  font-size: 19px;
+}
+
+.game-page h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 36px 0 12px;
+}
+
+.hint {
+  color: var(--ink-soft);
+}
+
+/* Privacy policy */
+
+.doc h1 {
+  font-size: 36px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.doc .meta {
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+
+.doc h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 36px 0 10px;
+}
+
+.doc ul {
+  margin: 0 0 12px;
+  padding-left: 1.3em;
+}
+
+.doc li {
+  margin-bottom: 6px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 12px 0 16px;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .facts dd {
+    margin-bottom: 10px;
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-block: 24px 36px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Small screens */
+
+@media (max-width: 780px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 8px 32px;
+  }
+
+  .wordmark {
+    font-size: 72px;
+  }
+
+  .chase {
+    justify-self: center;
+  }
+
+  .game-logo.x6 {
+    font-size: 48px;
+    text-shadow: 0 4px var(--shade);
+  }
+
+  .game-logo.x6 .nyang {
+    text-shadow:
+      4px 0 var(--ink), -4px 0 var(--ink), 0 4px var(--ink), 0 -4px var(--ink),
+      4px 4px var(--ink), -4px 4px var(--ink), 4px -4px var(--ink), -4px -4px var(--ink),
+      0 8px var(--shade);
+  }
+
+  .doc h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .chase {
+    transform: scale(0.85);
+    margin-block: -20px;
+  }
+}

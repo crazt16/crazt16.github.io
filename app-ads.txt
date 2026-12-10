@@ -1,0 +1,4 @@
+# app-ads.txt for crazt16.github.io
+# After creating an AdMob account, replace pub-0000000000000000 with your
+# publisher ID (AdMob > Settings) and delete the "# " at the start of the last line.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
