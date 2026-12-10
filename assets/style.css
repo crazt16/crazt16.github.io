@@ -446,6 +446,141 @@ a.game-logo:hover {
   color: var(--ink-soft);
 }
 
+/* Tool page (HET) */
+
+.tool-title {
+  font-size: 72px;
+  line-height: 1;
+  margin: 0 0 20px;
+  text-shadow: 0 6px var(--shade);
+}
+
+.tool-page h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 44px 0 14px;
+}
+
+.tool-page h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 28px 0 8px;
+}
+
+.tool-page ul {
+  margin: 0 0 12px;
+  padding-left: 1.3em;
+}
+
+.tool-page li {
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+
+.btn {
+  display: inline-block;
+  font: 700 16px/1 var(--text-font);
+  padding: 14px 18px;
+  color: var(--card);
+  background: var(--ink);
+  text-decoration: none;
+  clip-path: var(--notch);
+}
+
+.btn.secondary {
+  color: var(--ink);
+  background: var(--grid);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  outline: none;
+  color: var(--ink);
+  background: var(--nyang);
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  background: var(--paper);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 12px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 8px 16px 8px 0;
+  border-bottom: 2px solid var(--grid);
+  white-space: nowrap;
+}
+
+.data-table th {
+  border-bottom-color: var(--ink);
+}
+
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* text cells may wrap; numbers and the degree column stay on one line */
+.data-table td:not(.num) {
+  white-space: normal;
+}
+
+.data-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.data-table th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+@media (max-width: 560px) {
+  .data-table {
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 7px 7px 7px 0;
+  }
+
+  .data-table td:first-child {
+    min-width: 5.5em;
+  }
+
+  .data-table th:last-child,
+  .data-table td:last-child {
+    padding-right: 0;
+  }
+}
+
 /* Privacy policy */
 
 .doc h1 {
@@ -542,6 +677,11 @@ a.game-logo:hover {
 
   .doc h1 {
     font-size: 24px;
+  }
+
+  .tool-title {
+    font-size: 48px;
+    text-shadow: 0 4px var(--shade);
   }
 }
 

@@ -9,6 +9,7 @@ crazt의 개발자 웹사이트입니다. GitHub Pages로 https://crazt16.github
 | 메인 | https://crazt16.github.io/ | Play Console 개발자 웹사이트, App Store 마케팅 URL |
 | 꼬리잡냥 | https://crazt16.github.io/kkorijapnyang/ | App Store 지원 URL |
 | 꼬리잡냥 개인정보처리방침 | https://crazt16.github.io/kkorijapnyang/privacy.html | 두 스토어의 개인정보처리방침 칸, 앱 안 링크 |
+| HET | https://crazt16.github.io/het/ | HET 소개(기존 방법과 다른 점, 벤치마크, 받기) |
 | app-ads.txt | https://crazt16.github.io/app-ads.txt | AdMob 앱 인증 |
 
 앱 안에서 방침을 열 때 `privacy.html?lang=ko` 또는 `?lang=en`을 붙이면 그 언어로 열립니다.
@@ -25,6 +26,7 @@ crazt의 개발자 웹사이트입니다. GitHub Pages로 https://crazt16.github
 - `index.html` 메인
 - `kkorijapnyang/index.html` 게임 페이지(지원)
 - `kkorijapnyang/privacy.html` 개인정보처리방침(한국어·영어)
+- `het/index.html` HET 소개 페이지(한국어·영어)
 - `app-ads.txt` AdMob 인증 파일
 - `404.html` 없는 주소로 왔을 때
 - `assets/` 스타일, 언어 전환 스크립트, 픽셀 고양이, 글꼴(갈무리, SIL OFL 1.1)

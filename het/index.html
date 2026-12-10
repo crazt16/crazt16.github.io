@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-lang="en" class="no-js" data-title-ko="HET | crazt" data-title-en="HET | crazt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HET | crazt</title>
+  <meta name="description" content="HET: 정확한 Vietoris–Rips 퍼시스턴트 호몰로지를 빠르게 계산하는 엔진과 TDA 분석 도구. Exact, fast Vietoris–Rips persistent homology and a TDA tool.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="logo pixel" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">crazt</a>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="keep-lang" lang="ko" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" class="keep-lang" lang="en" data-set-lang="en" aria-pressed="true">English</button>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <article class="panel tool-page">
+
+      <h1 class="tool-title pixel">HET</h1>
+      <p class="lead" lang="ko">데이터의 모양을 퍼시스턴트 호몰로지로 <strong>정확하게</strong>, 빠르게 계산하는 엔진과 그 위에 만든 분석 도구입니다. 점 구름, 거리 행렬, 시계열, 그래프를 넣으면 고리와 빈 공간 같은 모양이 어느 스케일에서 생기고 사라지는지 보여 줍니다.</p>
+      <p class="lead" lang="en">An engine that computes persistent homology <strong>exactly</strong> and fast, and an analysis tool built on it. Give it a point cloud, distance matrix, time series or graph, and it shows at which scales loops, voids and other shapes appear and disappear in your data.</p>
+
+      <div class="actions">
+        <a class="btn" href="https://github.com/crazt16/het-tda/releases/latest/download/HET-TDA-windows.zip"><span lang="ko">Windows용 받기 (zip)</span><span lang="en">Download for Windows (zip)</span></a>
+        <a class="btn secondary" href="https://github.com/crazt16/het-tda"><span lang="ko">GitHub에서 소스 보기</span><span lang="en">Source on GitHub</span></a>
+      </div>
+      <p class="note" lang="ko">설치할 것 없이 압축을 풀고 <code>HET-TDA.bat</code>을 더블클릭하면 브라우저에서 열립니다. 계산은 내 컴퓨터 안에서만 하고, 데이터는 밖으로 나가지 않습니다.</p>
+      <p class="note" lang="en">Nothing to install: extract the zip and double-click <code>HET-TDA.bat</code> to open it in your browser. Everything runs on your computer, and your data never leaves it.</p>
+
+      <!-- ===== How it differs ===== -->
+      <h2 class="pixel"><span lang="ko">기존 방법과 다른 점</span><span lang="en">How it differs</span></h2>
+
+      <div lang="ko">
+        <p>Vietoris–Rips 퍼시스턴트 호몰로지는 점 사이의 엣지를 짧은 것부터 하나씩 더해 가며 계산합니다. 엣지와 단체가 많을수록 느려지기 때문에, 결과를 바꾸지 않는 엣지를 미리 지우는 방법이 쓰입니다.</p>
+        <ul>
+          <li><strong>edge collapse (giotto-ph 등에서 사용):</strong> 엣지의 <em>링크</em>(두 끝점과 동시에 이웃인 점들이 이루는 복합체)가 원뿔일 때만 지웁니다. 원뿔은 한 점이 나머지 모두와 이웃인 모양입니다. 모든 차수의 모양을 통째로 지키는 조건이라 엄격합니다.</li>
+          <li><strong>HET (homological edge trimming):</strong> 구하려는 차수까지만 지키면 된다는 점을 씁니다. H0부터 Hp까지 구할 때는 그 엣지가 생긴 뒤 <em>모든 스케일에서</em> 링크의 호몰로지가 p−1차까지 0이기만 하면 지웁니다. 예를 들어 H2까지 구한다면 링크가 이어져 있고 고리 모양 구멍만 없으면 되고, 원뿔일 필요는 없습니다.</li>
+        </ul>
+        <p>지울 때마다 증명서를 확인합니다. 원뿔인지, 이어져 있는지 보고, 아니면 링크를 조각조각 붙여 가며(Mayer–Vietoris) 구멍이 없음을 확인하고, 작은 링크는 베티 수를 직접 셉니다. 증명하지 못한 엣지는 남기므로 <strong>결과는 지우기 전과 똑같습니다.</strong> 남는 엣지 수는, 엣지를 골라 남기는 어떤 정확한 방법이라도 꼭 남겨야 하는 수의 1.6~4.5배였습니다(8가지 데이터).</p>
+        <p>남은 필트레이션은 자체 엔진이 계산합니다. 차수마다 코호몰로지(Ripser 방식)와 호몰로지 순서의 계산 중 맞는 쪽을 고르고, 값이 같은 엣지 묶음별로 병렬로 축약합니다. 단체를 64비트 번호 대신 128비트로 저장해서, 높은 차수에서 번호가 넘치는 한계가 훨씬 뒤로 밀려납니다.</p>
+      </div>
+
+      <div lang="en">
+        <p>Vietoris–Rips persistent homology adds the edges between points from shortest to longest. The more edges and simplices there are, the slower it gets, so a common speed-up is to first remove edges that cannot change the result.</p>
+        <ul>
+          <li><strong>Edge collapse (used in giotto-ph and others):</strong> removes an edge only when its <em>link</em> (the complex of points adjacent to both endpoints) is a cone, that is, one point is adjacent to all the others. This keeps the shape in every degree, so it is a strict condition.</li>
+          <li><strong>HET (homological edge trimming):</strong> only the degrees you ask for need to be kept. To compute H0 through Hp, an edge is removed when, <em>at every scale</em> after it appears, its link has zero homology up to degree p−1. To compute up to H2, for instance, the link only has to be connected and free of loop-shaped holes; it does not have to be a cone.</li>
+        </ul>
+        <p>Every removal is checked with a certificate: a cone, a connected link, or a link assembled piece by piece (Mayer–Vietoris) with no holes, with exact Betti numbers for small links. Edges that cannot be certified are kept, so <strong>the results are exactly the same as without trimming.</strong> The edges it keeps were 1.6–4.5 times the number that any exact method keeping a subset of the edges must keep (8 data sets).</p>
+        <p>The engine that computes the trimmed filtration picks, for each degree, cohomology (as in Ripser) or a homology-order method, and reduces groups of equal-length edges in parallel. Simplices are stored in 128 bits instead of a 64-bit index, which pushes the index-overflow limit at high degrees much further out.</p>
+      </div>
+
+      <!-- ===== What HET makes possible ===== -->
+      <h2 class="pixel"><span lang="ko">HET라서 되는 것</span><span lang="en">What HET makes possible</span></h2>
+
+      <div lang="ko">
+        <h3>높은 차수도 몇 초 안에</h3>
+        <p>널리 쓰이는 세 도구(giotto-ph, RedZeD, Ripser)가 100초 안에 끝내지 못하거나 실패한 계산입니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>데이터</th><th>차수</th><th class="num">HET</th><th>세 도구</th></tr></thead>
+            <tbody>
+              <tr><td>S⁶ 위 100점</td><td>H0–H6</td><td class="num">0.23초</td><td>100초 안에 못 끝냄</td></tr>
+              <tr><td>S⁷ 위 120점</td><td>H0–H7</td><td class="num">2.86초</td><td>100초 안에 못 끝냄</td></tr>
+              <tr><td>S⁸ 위 70점</td><td>H0–H8</td><td class="num">1.14초</td><td>100초 안에 못 끝냄</td></tr>
+              <tr><td>S⁹ 위 60점</td><td>H0–H9</td><td class="num">0.71초</td><td>100초 안에 못 끝냄</td></tr>
+              <tr><td>S⁵ 위 3000점 (스케일 상한 1.0)</td><td>H0–H5</td><td class="num">1.92초</td><td>실패</td></tr>
+              <tr><td>랜덤 거리 행렬 60점</td><td>H0–H5</td><td class="num">0.79초</td><td>RedZeD 12.5초 (가장 빠름)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>흔한 크기의 데이터도 더 빠르게</h3>
+        <p>세 도구 중 가장 빨랐던 것과 비교했습니다. 같은 기계에서 같은 실행으로 쟀고, 모든 경우에 다이어그램이 같았습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>데이터</th><th>차수</th><th class="num">HET</th><th>가장 빠른 도구</th><th class="num">배속</th></tr></thead>
+            <tbody>
+              <tr><td>토러스 3000점</td><td>H0–H2</td><td class="num">0.068초</td><td>giotto-ph 0.286초</td><td class="num">4.2배</td></tr>
+              <tr><td>Clifford 토러스 2000점</td><td>H0–H2</td><td class="num">0.050초</td><td>giotto-ph 0.239초</td><td class="num">4.8배</td></tr>
+              <tr><td>잡음 섞인 S² 2000점</td><td>H0–H2</td><td class="num">0.050초</td><td>giotto-ph 0.246초</td><td class="num">4.9배</td></tr>
+              <tr><td>R¹⁰의 6000점</td><td>H0–H1</td><td class="num">0.564초</td><td>RedZeD 2.759초</td><td class="num">4.9배</td></tr>
+              <tr><td>랜덤 거리 행렬 150점</td><td>H0–H2</td><td class="num">0.101초</td><td>RedZeD 0.523초</td><td class="num">5.2배</td></tr>
+              <tr><td>O(3) 4096점</td><td>H0–H3</td><td class="num">0.181초</td><td>giotto-ph 2.716초</td><td class="num">15배</td></tr>
+              <tr><td>정육면체 R⁴ 1500점</td><td>H0–H3</td><td class="num">0.081초</td><td>giotto-ph 1.895초</td><td class="num">23배</td></tr>
+              <tr><td>S³ 위 1000점</td><td>H0–H3</td><td class="num">0.034초</td><td>giotto-ph 1.267초</td><td class="num">37배</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">측정 환경: 2코어 가상 머신. 두 번째 표는 HET v28 때 giotto-ph 0.2.4, RedZeD 0.1.1, Ripser 0.6.15와 나란히 잰 값입니다. 첫 번째 표의 HET 시간은 지금 엔진(v55)으로 잰 것이고, 세 도구의 결과는 그 전에 다른 2코어 기계에서 100초 제한으로 잰 기록입니다. 스케일 상한을 둔 계산이 많아서, 배수는 데이터와 기계에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <div lang="en">
+        <h3>High degrees in seconds</h3>
+        <p>These are computations that three widely used tools (giotto-ph, RedZeD, Ripser) did not finish within 100 seconds or failed on.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Data</th><th>Degrees</th><th class="num">HET</th><th>The three tools</th></tr></thead>
+            <tbody>
+              <tr><td>100 points on S⁶</td><td>H0–H6</td><td class="num">0.23 s</td><td>not done in 100 s</td></tr>
+              <tr><td>120 points on S⁷</td><td>H0–H7</td><td class="num">2.86 s</td><td>not done in 100 s</td></tr>
+              <tr><td>70 points on S⁸</td><td>H0–H8</td><td class="num">1.14 s</td><td>not done in 100 s</td></tr>
+              <tr><td>60 points on S⁹</td><td>H0–H9</td><td class="num">0.71 s</td><td>not done in 100 s</td></tr>
+              <tr><td>3000 points on S⁵ (scale limit 1.0)</td><td>H0–H5</td><td class="num">1.92 s</td><td>failed</td></tr>
+              <tr><td>Random distance matrix, 60 points</td><td>H0–H5</td><td class="num">0.79 s</td><td>RedZeD 12.5 s (fastest)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Faster on everyday sizes too</h3>
+        <p>Compared with the fastest of the three tools, measured on the same machine in the same run. The diagrams were identical in every case.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Data</th><th>Degrees</th><th class="num">HET</th><th>Fastest tool</th><th class="num">Speed-up</th></tr></thead>
+            <tbody>
+              <tr><td>Torus, 3000 points</td><td>H0–H2</td><td class="num">0.068 s</td><td>giotto-ph 0.286 s</td><td class="num">4.2×</td></tr>
+              <tr><td>Clifford torus, 2000 points</td><td>H0–H2</td><td class="num">0.050 s</td><td>giotto-ph 0.239 s</td><td class="num">4.8×</td></tr>
+              <tr><td>Noisy S², 2000 points</td><td>H0–H2</td><td class="num">0.050 s</td><td>giotto-ph 0.246 s</td><td class="num">4.9×</td></tr>
+              <tr><td>6000 points in R¹⁰</td><td>H0–H1</td><td class="num">0.564 s</td><td>RedZeD 2.759 s</td><td class="num">4.9×</td></tr>
+              <tr><td>Random distance matrix, 150 points</td><td>H0–H2</td><td class="num">0.101 s</td><td>RedZeD 0.523 s</td><td class="num">5.2×</td></tr>
+              <tr><td>O(3), 4096 points</td><td>H0–H3</td><td class="num">0.181 s</td><td>giotto-ph 2.716 s</td><td class="num">15×</td></tr>
+              <tr><td>Cube in R⁴, 1500 points</td><td>H0–H3</td><td class="num">0.081 s</td><td>giotto-ph 1.895 s</td><td class="num">23×</td></tr>
+              <tr><td>1000 points on S³</td><td>H0–H3</td><td class="num">0.034 s</td><td>giotto-ph 1.267 s</td><td class="num">37×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Setup: 2-core virtual machines. The second table was measured with HET v28 side by side with giotto-ph 0.2.4, RedZeD 0.1.1 and Ripser 0.6.15. In the first table the HET times are from the current engine (v55), and the three tools' results are earlier records from another 2-core machine with a 100 s limit. Many runs use a scale limit, so the ratios depend on the data and the machine.</p>
+      </div>
+
+      <!-- ===== Analysis tool ===== -->
+      <h2 class="pixel"><span lang="ko">분석 도구로 할 수 있는 것</span><span lang="en">What the tool does</span></h2>
+
+      <ul lang="ko">
+        <li><strong>입력:</strong> 점 구름(CSV, .npy), 거리 행렬, 시계열(지연 임베딩), 그래프(변 목록). 파일 모양을 보고 종류를 알아서 고릅니다.</li>
+        <li><strong>결과 보기:</strong> 퍼시스턴스 다이어그램, 바코드, 베티 곡선. 최고 차수는 0부터 8까지 숫자로 정합니다.</li>
+        <li><strong>대표 사이클:</strong> 다이어그램의 점을 누르면 그 특징이 데이터의 어디에 있는지 그려 줍니다. 모든 차수에서 정확한 대표를 구합니다.</li>
+        <li><strong>유의성:</strong> 데이터를 다시 뽑아(부트스트랩) 잡음과 구별되는 막대를 표시합니다.</li>
+        <li><strong>비교:</strong> 여러 데이터의 다이어그램 사이 거리(bottleneck, 2-Wasserstein)를 표로 보여 줍니다.</li>
+        <li><strong>머신러닝용 특징:</strong> 통계, 베티 곡선, 퍼시스턴스 랜드스케이프, 퍼시스턴스 이미지를 CSV/JSON으로 내보냅니다.</li>
+        <li><strong>큰 데이터:</strong> 너무 크면 대표점을 골라 줄이고, 그때 생기는 오차의 상한(bottleneck ≤ 2r)을 함께 알려 줍니다.</li>
+        <li><strong>다른 쓰임:</strong> 명령줄(<code>python -m hettda run</code>)과 파이썬 API로도 씁니다.</li>
+      </ul>
+      <ul lang="en">
+        <li><strong>Input:</strong> point clouds (CSV, .npy), distance matrices, time series (delay embedding), graphs (edge lists). The kind is picked from the file's shape.</li>
+        <li><strong>Output:</strong> persistence diagrams, barcodes and Betti curves. You type the top degree, from 0 to 8.</li>
+        <li><strong>Representative cycles:</strong> click a point in the diagram to see where that feature sits in your data. Exact representatives in every degree.</li>
+        <li><strong>Significance:</strong> resamples the data (bootstrap) and marks the bars that stand out from noise.</li>
+        <li><strong>Comparison:</strong> distances between the diagrams of several data sets (bottleneck, 2-Wasserstein), as a table.</li>
+        <li><strong>Features for machine learning:</strong> summary statistics, Betti curves, persistence landscapes and persistence images, exported as CSV/JSON.</li>
+        <li><strong>Large data:</strong> when data is too large, it keeps a set of landmark points and reports the bound on the resulting error (bottleneck ≤ 2r).</li>
+        <li><strong>Other ways to use it:</strong> a command line (<code>python -m hettda run</code>) and a Python API.</li>
+      </ul>
+
+      <!-- ===== Limits ===== -->
+      <h2 class="pixel"><span lang="ko">알아둘 점</span><span lang="en">Good to know</span></h2>
+      <ul lang="ko">
+        <li>계산하는 것은 F2 계수의 Vietoris–Rips 퍼시스턴트 호몰로지입니다. 다른 계수나 알파·체흐 복합체는 다루지 않습니다.</li>
+        <li>차수를 올리면 단체 수가 빠르게 늘어납니다. 트리밍이 그 수를 크게 줄여도, 큰 데이터의 높은 차수는 여전히 오래 걸릴 수 있습니다.</li>
+        <li>유의성 표시는 경험적인 기준이고 엄밀한 통계 검정이 아닙니다.</li>
+        <li>Windows용 압축 파일은 64비트 Windows 10/11용입니다. macOS와 Linux는 소스에서 <code>./start.sh</code>로 실행합니다(g++ 필요).</li>
+      </ul>
+      <ul lang="en">
+        <li>It computes Vietoris–Rips persistent homology with F2 coefficients. Other coefficients and alpha or Čech complexes are not covered.</li>
+        <li>The number of simplices grows fast with the degree. Trimming cuts it down a lot, but high degrees on large data can still take long.</li>
+        <li>The significance marks are an empirical rule, not a rigorous statistical test.</li>
+        <li>The Windows zip is for 64-bit Windows 10/11. On macOS and Linux, run <code>./start.sh</code> from the source (needs g++).</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 crazt</span>
+    <a href="../"><span lang="ko">crazt 홈</span><span lang="en">crazt home</span></a>
+  </footer>
+</body>
+</html>
