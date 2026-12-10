@@ -15,7 +15,7 @@ crazt의 개발자 웹사이트입니다. GitHub Pages로 https://crazt16.github
 
 ## 고칠 곳
 
-- 이메일: 모든 HTML의 `your-email@example.com`을 실제 주소로 바꾸기.
+- 이메일(현재 `ilrh16@gmail.com`)을 바꿀 때는 HTML 파일 세 개를 모두 고치기.
   저장소 페이지에서 `.` 키를 누르면 브라우저 편집기(github.dev)가 열리고, Ctrl+Shift+H로 모든 파일을 한 번에 바꿀 수 있어요.
 - app-ads.txt: AdMob 게시자 ID를 넣고 마지막 줄 앞의 `# ` 지우기.
 - 개인정보처리방침: 온라인 랭킹 서버, 분석 도구(Firebase 등), 결제를 넣으면 내용과 시행일을 같이 고치기.
