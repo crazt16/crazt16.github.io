@@ -25,12 +25,26 @@
       <!-- 한국어 -->
       <article lang="ko">
         <h1 class="pixel">꼬리잡냥 개인정보처리방침</h1>
-        <p class="meta">시행일: 2026년 12월 10일</p>
+        <p class="meta">시행일: 2026년 12월 24일 (공고: 2026년 12월 17일)</p>
 
         <p>crazt(이하 ‘개발자’)는 모바일 게임 「꼬리잡냥」(이하 ‘앱’)을 이용하는 분의 개인정보를 「개인정보 보호법」 등 관련 법령에 따라 처리합니다. 이 방침은 앱이 어떤 정보를 어떻게 다루는지 설명합니다.</p>
 
         <h2>1. 개발자가 직접 받는 정보</h2>
-        <p>앱에는 회원가입이나 로그인이 없고, 이름·이메일·전화번호 같은 개인정보를 입력받지 않습니다. 게임 진행 상황과 설정은 이용자의 기기 안에만 저장되며, 개발자는 이용자 정보를 모으는 서버를 운영하지 않습니다.</p>
+        <p>앱에는 회원가입이나 로그인이 없고, 이름·이메일·전화번호 같은 개인정보를 입력받지 않습니다. 게임 진행 상황과 설정은 이용자의 기기에 저장됩니다.</p>
+        <p><strong>클라우드 백업.</strong> 진행을 잃지 않고 다른 기기로 옮길 수 있도록, 앱은 아래 정보를 개발자가 운영하는 백업 서버에 보관합니다. 자동 백업은 처음부터 켜져 있고, 앱의 프로필 → 클라우드 백업에서 끌 수 있습니다. 끄면 서버로 아무것도 보내지 않고, 진행은 기기에만 남습니다.</p>
+        <dl class="facts">
+          <dt>게임 진행</dt>
+          <dd>깬 스테이지, 점수와 랭크, 힌트·물고기, 가진 스킨과 꾸미기, 칭호, 출석한 날, 클리어·실수 횟수 같은 기록, 설정(언어, 소리)</dd>
+          <dt>프로필</dt>
+          <dd>닉네임(직접 입력), 프로필 ID(기기에서 무작위로 만든 값), 고른 고양이와 꾸미기</dd>
+          <dt>백업 코드</dt>
+          <dd>코드를 되돌릴 수 없게 바꾼 값(SHA-256 해시)만 보관합니다. 코드 자체는 서버에 남지 않습니다.</dd>
+          <dt>시각</dt>
+          <dd>백업을 만든 시각, 마지막으로 저장한 시각, 마지막 접속 신호 시각</dd>
+          <dt>이용 목적</dt>
+          <dd>진행 백업과 다른 기기로 옮기기, 지금 플레이 중인 사람 수 표시, 서비스 남용 방지</dd>
+        </dl>
+        <p>백업 서버는 같은 곳에서 오는 지나친 요청을 막으려고 IP 주소를 1분 단위로 셀 때만 쓰며, 데이터베이스에 저장하지 않습니다.</p>
         <p>이메일로 문의하시면 답변을 위해 보내신 이메일 주소와 문의 내용을 받게 되며, 답변 외의 목적으로는 쓰지 않습니다.</p>
 
         <h2>2. 광고와 함께 자동으로 수집되는 정보</h2>
@@ -70,10 +84,28 @@
           <dt>거부 방법과 효과</dt>
           <dd>3번의 방법으로 광고 식별자 전송을 막을 수 있습니다. 모든 전송을 원하지 않으면 앱을 삭제하면 되며, 이 경우 앱을 이용할 수 없습니다.</dd>
         </dl>
+        <p>1번의 클라우드 백업 정보는 백업 서버 운영을 위해 해외로 전송됩니다.</p>
+        <dl class="facts">
+          <dt>이전받는 자</dt>
+          <dd>Cloudflare, Inc. (문의: privacyquestions@cloudflare.com)</dd>
+          <dt>이전 국가</dt>
+          <dd>미국 등 Cloudflare 데이터센터가 있는 국가 (데이터베이스는 아시아·태평양 지역)</dd>
+          <dt>이전 시기와 방법</dt>
+          <dd>자동 백업이 켜져 있을 때, 앱을 쓰는 동안 네트워크(HTTPS)를 통해 수시로 전송</dd>
+          <dt>이전 항목</dt>
+          <dd>1번의 클라우드 백업 정보</dd>
+          <dt>이용 목적</dt>
+          <dd>백업 서버와 데이터베이스 운영</dd>
+          <dt>보유 기간</dt>
+          <dd>5번과 같음</dd>
+          <dt>거부 방법과 효과</dt>
+          <dd>앱의 프로필 → 클라우드 백업에서 자동 백업을 끄면 전송되지 않습니다. 이 경우 클라우드 백업과 플레이 중인 사람 수 표시를 쓸 수 없고, 진행은 기기에만 저장됩니다.</dd>
+        </dl>
 
         <h2>5. 보유 기간과 파기</h2>
         <ul>
           <li>기기에 저장된 게임 데이터는 앱을 삭제하거나 앱 데이터를 지우면 함께 지워집니다.</li>
+          <li>클라우드 백업은 이용자가 지울 때까지 보관하고, 1년 동안 접속 신호가 없으면 자동으로 지웁니다. 지운 백업은 장애 복구용 기록에 최대 30일 남았다가 완전히 사라집니다.</li>
           <li>문의 이메일은 답변이 끝나면 지체 없이 삭제합니다.</li>
           <li>Google이 수집한 정보는 Google의 정책에 따라 보관·삭제됩니다.</li>
         </ul>
@@ -83,9 +115,17 @@
 
         <h2>7. 이용자의 권리</h2>
         <p>이용자(만 14세 미만은 법정대리인)는 개발자가 가진 자신의 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 아래 이메일로 요청하시면 지체 없이 처리합니다. Google이 처리하는 정보는 Google 개인정보처리방침에 안내된 방법으로 요청할 수 있습니다.</p>
+        <p>클라우드 백업은 직접 바로 지울 수 있습니다. 앱의 프로필 → 클라우드 백업에서 [클라우드 백업 지우기]를 누르거나, <a href="delete.html">백업 삭제 페이지</a>에 백업 코드를 넣으세요. 백업 코드를 잃어버리면 어느 백업이 본인 것인지 확인할 수 없어 따로 찾아 지울 수 없으며, 그 백업은 1년 동안 접속이 없으면 자동으로 지워집니다.</p>
 
         <h2>8. 안전성 확보 조치</h2>
-        <p>개발자는 이용자 정보를 저장하는 서버를 두지 않아 보관하는 정보를 최소로 유지합니다. 문의 이메일은 접근이 제한된 이메일 계정에서만 다룹니다.</p>
+        <p>개발자는 꼭 필요한 정보만 보관하고, 백업 서버를 다음과 같이 보호합니다.</p>
+        <ul>
+          <li>모든 통신을 HTTPS로 암호화합니다.</li>
+          <li>백업 코드는 무작위 20자(100비트)이며, 서버에는 코드의 해시값만 둡니다.</li>
+          <li>같은 곳에서 오는 지나친 요청을 자동으로 막고, 받는 데이터의 크기와 형식을 확인합니다.</li>
+          <li>서버 기록(로그)에 백업 코드나 게임 데이터를 남기지 않습니다.</li>
+        </ul>
+        <p>문의 이메일은 접근이 제한된 이메일 계정에서만 다룹니다.</p>
 
         <h2>9. 개인정보 보호책임자</h2>
         <dl class="facts">
@@ -106,17 +146,32 @@
 
         <h2>11. 방침의 변경</h2>
         <p>이 방침을 바꾸면 시행 7일 전부터 이 페이지에 바뀐 내용과 시행일을 알립니다.</p>
+        <p class="meta">바뀐 내용(2026년 12월 17일 공고): 클라우드 백업에 관한 내용을 1·4·5·7·8번에 더했습니다. 이전 방침은 2026년 12월 10일부터 시행했습니다.</p>
       </article>
 
       <!-- English -->
       <article lang="en">
         <h1 class="pixel">꼬리잡냥 Privacy Policy</h1>
-        <p class="meta">Effective date: December 10, 2026</p>
+        <p class="meta">Effective date: December 24, 2026 (posted December 17, 2026)</p>
 
         <p>This policy explains how the mobile game 꼬리잡냥 (Kkorijapnyang, “the App”), made by crazt (“I”, “me”), handles information.</p>
 
         <h2>1. Information I collect</h2>
-        <p>The App has no accounts or sign-in and never asks for your name, email address, phone number or other personal information. Your game progress and settings are stored only on your device. I don’t run any server that collects information about you.</p>
+        <p>The App has no sign-up or sign-in and never asks for your name, email address, phone number or other personal information. Your game progress and settings are stored on your device.</p>
+        <p><strong>Cloud backup.</strong> So you don’t lose your progress and can move it to another device, the App keeps the following on a backup server I run. Auto backup is on from the start, and you can turn it off in the App under Profile → Cloud backup. When it’s off, nothing is sent to the server and your progress stays on your device.</p>
+        <dl class="facts">
+          <dt>Game progress</dt>
+          <dd>Stages cleared, score and rank, hints and fish, skins and decorations owned, titles, days checked in, records such as clears and mistakes, settings (language, sound)</dd>
+          <dt>Profile</dt>
+          <dd>Nickname (typed by you), profile ID (random, made on your device), chosen cat and decorations</dd>
+          <dt>Backup code</dt>
+          <dd>Only a one-way hash (SHA-256) of the code is kept. The code itself is never stored on the server.</dd>
+          <dt>Times</dt>
+          <dd>When the backup was created, last saved, and last sent a presence signal</dd>
+          <dt>Purpose</dt>
+          <dd>Backing up your progress and moving it to another device, showing how many people are playing now, and preventing abuse</dd>
+        </dl>
+        <p>The backup server uses your IP address only to count requests per minute to stop abuse, and doesn’t store it in the database.</p>
         <p>If you email me, I receive your email address and message and use them only to reply.</p>
 
         <h2>2. Advertising and automatically collected data</h2>
@@ -139,11 +194,13 @@
         <p>If you turn off personalized ads, the App works the same; you’ll see ads that aren’t based on your interests.</p>
 
         <h2>4. International transfers</h2>
-        <p>Google may process the data described above in the United States and other countries where it has data centers.</p>
+        <p>Google may process the advertising data described above in the United States and other countries where it has data centers.</p>
+        <p>Cloud backup data is stored with Cloudflare, Inc. (privacyquestions@cloudflare.com), which runs the backup server and database for me and may process the data in the United States and other countries where it has data centers. The database is in the Asia-Pacific region. To stop this transfer, turn off auto backup; cloud backup and the players-now count are then unavailable, and your progress stays on your device.</p>
 
         <h2>5. How long data is kept</h2>
         <ul>
           <li>Game data on your device is deleted when you uninstall the App or clear its data.</li>
+          <li>Cloud backups are kept until you delete them, and are deleted automatically after one year without a presence signal. A deleted backup may remain in disaster-recovery history for up to 30 days, then it is gone.</li>
           <li>Emails you send me are deleted once I’ve finished replying.</li>
           <li>Data collected by Google is kept and deleted according to Google’s policies.</li>
         </ul>
@@ -153,12 +210,21 @@
 
         <h2>7. Your rights</h2>
         <p>You can ask to see, correct or delete the personal information I hold about you, or ask me to stop processing it, by emailing me. For data that Google processes, use the options described in Google’s Privacy Policy.</p>
+        <p>You can delete your cloud backup yourself at any time: in the App, go to Profile → Cloud backup and tap Delete cloud backup, or enter your backup code on the <a href="delete.html">backup deletion page</a>. If you lose your backup code, I can’t tell which backup is yours, so I can’t find and delete it for you; it is deleted automatically after one year without activity.</p>
 
         <h2>8. Security</h2>
-        <p>I don’t store your information on any server, so I keep as little as possible. Support emails are handled only in an access-restricted email account.</p>
+        <p>I keep only what’s needed and protect the backup server as follows:</p>
+        <ul>
+          <li>All traffic is encrypted with HTTPS.</li>
+          <li>Backup codes are 20 random characters (100 bits); the server keeps only their hash.</li>
+          <li>Excessive requests from one place are blocked automatically, and incoming data is checked for size and format.</li>
+          <li>Server logs don’t record backup codes or game data.</li>
+        </ul>
+        <p>Support emails are handled only in an access-restricted email account.</p>
 
         <h2>9. Changes to this policy</h2>
         <p>If I change this policy, I’ll post the new version on this page at least 7 days before it takes effect, with the new effective date.</p>
+        <p class="meta">Changes posted December 17, 2026: added cloud backup to sections 1, 4, 5, 7 and 8. The previous version took effect on December 10, 2026.</p>
 
         <h2>10. Contact</h2>
         <dl class="facts">

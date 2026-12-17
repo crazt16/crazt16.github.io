@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-lang="en" class="no-js" data-title-ko="꼬리잡냥 백업 삭제" data-title-en="꼬리잡냥 Delete your backup">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://tailtag-api.ilrh16.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>꼬리잡냥 Delete your backup</title>
+  <meta name="description" content="꼬리잡냥 클라우드 백업을 백업 코드로 지우는 페이지. Delete your 꼬리잡냥 (Kkorijapnyang) cloud backup with your backup code.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js"></script>
+  <script src="delete.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="logo pixel" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">crazt</a>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="keep-lang" lang="ko" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" class="keep-lang" lang="en" data-set-lang="en" aria-pressed="true">English</button>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <div class="panel doc">
+      <h1 class="pixel"><span lang="ko">꼬리잡냥 백업 삭제</span><span lang="en">Delete your 꼬리잡냥 backup</span></h1>
+      <p class="meta"><span lang="ko">개발자 crazt · <a href="privacy.html">개인정보처리방침</a></span><span lang="en">Developer: crazt · <a href="privacy.html">Privacy policy</a></span></p>
+
+      <p lang="ko">백업 코드를 넣고 지우기를 누르면, 서버에 있는 그 백업(게임 진행, 닉네임, 시각, 코드의 해시값)이 바로 지워집니다. 기기에 저장된 진행은 그대로 남습니다.</p>
+      <p lang="en">Enter your backup code and press Delete. The backup on the server (game progress, nickname, times and the code’s hash) is deleted right away. Progress saved on your device stays.</p>
+
+      <form id="del" class="del-form" autocomplete="off" novalidate>
+        <label for="code"><span lang="ko">백업 코드</span><span lang="en">Backup code</span></label>
+        <div class="del-row">
+          <input id="code" name="code" maxlength="40" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocapitalize="characters" spellcheck="false">
+          <button type="submit" id="go" class="btn"><span lang="ko">지우기</span><span lang="en">Delete</span></button>
+        </div>
+        <div id="ask" class="del-ask" role="alertdialog" aria-labelledby="askt" hidden>
+          <p id="askt"><span lang="ko">되돌릴 수 없어요. 이 백업을 지울까요?</span><span lang="en">This can’t be undone. Delete this backup?</span></p>
+          <div class="del-row">
+            <button type="button" id="yes" class="btn"><span lang="ko">지우기</span><span lang="en">Delete</span></button>
+            <button type="button" id="no" class="btn secondary"><span lang="ko">취소</span><span lang="en">Cancel</span></button>
+          </div>
+        </div>
+        <p id="out" class="del-out" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2><span lang="ko">다른 방법</span><span lang="en">Other ways</span></h2>
+      <ul lang="ko">
+        <li><strong>앱에서</strong>: 프로필 → 클라우드 백업 → 클라우드 백업 지우기</li>
+        <li><strong>코드를 잃어버렸다면</strong>: 코드 없이는 어느 백업이 본인 것인지 확인할 수 없어 지울 수 없습니다. 1년 동안 접속이 없으면 자동으로 지워집니다.</li>
+        <li>지운 백업은 장애 복구용 기록에 최대 30일 남았다가 완전히 사라집니다.</li>
+        <li>문의: <a href="mailto:ilrh16@gmail.com">ilrh16@gmail.com</a></li>
+      </ul>
+      <ul lang="en">
+        <li><strong>In the app</strong>: Profile → Cloud backup → Delete cloud backup</li>
+        <li><strong>Lost your code?</strong> Without it, I can’t tell which backup is yours, so it can’t be deleted. It is deleted automatically after one year without activity.</li>
+        <li>A deleted backup may remain in disaster-recovery history for up to 30 days, then it is gone.</li>
+        <li>Contact: <a href="mailto:ilrh16@gmail.com">ilrh16@gmail.com</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 crazt</span>
+    <a href="./"><span lang="ko">꼬리잡냥 게임 페이지</span><span lang="en">꼬리잡냥 game page</span></a>
+  </footer>
+</body>
+</html>

@@ -678,6 +678,84 @@ code {
   }
 }
 
+/* Backup deletion form (kkorijapnyang/delete.html) */
+
+.del-form {
+  margin: 20px 0 8px;
+  padding: 18px;
+  background: var(--paper);
+  clip-path: var(--notch);
+}
+
+.del-form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.del-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.del-row input {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  font: 17px/1 var(--text-font);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--shade);
+}
+
+.del-row input::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.del-row input:focus {
+  outline: 3px solid var(--nyang);
+  outline-offset: 1px;
+}
+
+.del-form button.btn {
+  border: 0;
+  cursor: pointer;
+}
+
+.del-form button.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.del-ask {
+  margin-top: 14px;
+}
+
+.del-ask p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.del-out {
+  min-height: 1.75em;
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.del-out.bad {
+  color: #b3261e;
+}
+
+.del-out.good {
+  color: #1f7a3a;
+}
+
 /* Footer */
 
 .site-footer {
