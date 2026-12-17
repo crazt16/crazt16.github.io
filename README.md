@@ -19,7 +19,7 @@ crazt의 개발자 웹사이트입니다. GitHub Pages로 https://crazt16.github
 
 - 이메일(현재 `ilrh16@gmail.com`)을 바꿀 때는 HTML 파일 세 개를 모두 고치기.
   저장소 페이지에서 `.` 키를 누르면 브라우저 편집기(github.dev)가 열리고, Ctrl+Shift+H로 모든 파일을 한 번에 바꿀 수 있어요.
-- app-ads.txt: AdMob 게시자 ID를 넣고 마지막 줄 앞의 `# ` 지우기.
+- app-ads.txt: AdMob 게시자 ID `pub-1987947869564960` 넣어 둠(2026-12-17). AdMob이 이 파일을 찾으려면 Play 스토어 등록정보의 연락처 웹사이트에 `https://crazt16.github.io`를 넣어야 함.
 - 개인정보처리방침: 온라인 랭킹 서버, 분석 도구(Firebase 등), 결제를 넣으면 내용과 시행일을 같이 고치기. 바꿀 때는 시행 7일 전에 올리기(방침 11번).
 - 백업 서버 주소(`https://tailtag-api.ilrh16.workers.dev`, Cloudflare Workers + D1)가 바뀌면 `kkorijapnyang/delete.js`의 `API`와 `delete.html`의 `connect-src`를 같이 고치기.
 
