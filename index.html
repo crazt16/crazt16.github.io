@@ -60,12 +60,15 @@
       <h2 class="section-title pixel" id="tools-title"><span lang="ko">도구</span><span lang="en">Tools</span></h2>
       <div class="tool">
         <h3>HET</h3>
-        <p lang="ko">Vietoris–Rips 퍼시스턴트 호몰로지를 F₂ 계수로 정확히 계산하는 엔진과 분석 도구. 링크가 필요한 차수까지 비순환인 변을 지워 계산량을 줄인다.</p>
-        <p lang="en">An engine and analysis tool for exact Vietoris–Rips persistent homology over F₂. It removes edges whose links are acyclic in the required degrees before the reduction.</p>
+        <p lang="ko">점들이 연결되며 구멍이 언제 생기고 사라지는지 계산한다. HET는 그래프에서 소멸을 미리 증명해 고차원 단체 생성을 줄인다. 토션 교집합 바코드는 서로 다른 시각에서 온 정수 토션이 어디서 만나는지 보여준다.</p>
+        <p lang="en">HET tracks when holes appear and disappear in a Vietoris–Rips filtration. A graph test can rule out later holes before high-dimensional simplices are built. Torsion intersection barcodes show where classes from two earlier scales meet.</p>
         <ul class="links">
           <li><a href="het/"><span lang="ko">방법과 실험 결과</span><span lang="en">Method and benchmarks</span></a></li>
-          <li><a href="https://github.com/crazt16/het-tda/releases/latest"><span lang="ko">Windows 실행 파일</span><span lang="en">Windows build</span></a></li>
-          <li><a href="https://github.com/crazt16/het-tda"><span lang="ko">소스 코드</span><span lang="en">Source code</span></a></li>
+          <li lang="ko"><a href="het/?lang=ko#early-stop">조기 종료와 토션 교집합</a></li>
+          <li lang="en"><a href="het/?lang=en#early-stop-en">Early stopping and torsion intersections</a></li>
+          <li><a href="het/#references"><span lang="ko">참고문헌</span><span lang="en">References</span></a></li>
+          <li><a href="https://github.com/crazt16/het-tda/releases/latest"><span lang="ko">Windows 정식 버전</span><span lang="en">Windows release</span></a></li>
+          <li><a href="https://github.com/crazt16/het-tda/tree/perf/het-persistence"><span lang="ko">통합판 소스 코드</span><span lang="en">Integration branch</span></a></li>
         </ul>
       </div>
     </section>

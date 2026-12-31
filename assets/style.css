@@ -455,6 +455,37 @@ a.game-logo:hover {
   text-shadow: 0 6px var(--shade);
 }
 
+/* HET method links and worked examples */
+.het-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 18px 0;
+  font-weight: 700;
+}
+
+.het-page [id] { scroll-margin-top: 5rem; }
+.het-page .refs li { padding-left: 2.8em; overflow-wrap: anywhere; }
+.het-page .refs li:target { background-color: var(--paper); }
+.het-example {
+  padding: 12px 16px;
+  background: var(--paper);
+  border-left: 3px solid currentColor;
+}
+.het-equation {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15em;
+  text-align: center;
+}
+.het-criterion { white-space: nowrap; }
+.het-equation span { display: inline-block; }
+.data-table.het-pair { width: 100%; min-width: 0; }
+.het-pair caption { text-align: left; margin-bottom: 6px; line-height: 1.5; white-space: normal; }
+.data-table.het-pair th { white-space: normal; }
+@media (max-width: 520px) {
+  .data-table.het-pair td, .data-table.het-pair th { padding: 6px 4px; }
+}
+
 .tool-page h2 {
   font-size: 24px;
   line-height: 1.2;

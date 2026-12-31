@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HET | crazt</title>
-  <meta name="description" content="HET: Vietoris–Rips 퍼시스턴트 호몰로지를 F₂ 계수로 정확히 계산하는 엔진과 분석 도구. Homological edge trimming for exact Vietoris–Rips persistent homology.">
+  <meta name="description" content="HET의 간선 제거, 조기 종료와 토션 교집합 바코드. Exact Vietoris–Rips persistence, certified early stopping and torsion intersection barcodes.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
@@ -20,18 +20,25 @@
   </header>
 
   <main class="wrap page">
-    <article class="panel tool-page">
+    <article class="panel tool-page het-page">
 
       <h1 class="tool-title pixel">HET</h1>
       <p class="subtitle" lang="ko">Homological Edge Trimming: Vietoris–Rips 퍼시스턴트 호몰로지의 정확한 계산</p>
       <p class="subtitle" lang="en">Homological edge trimming for exact Vietoris–Rips persistent homology</p>
 
       <div class="actions">
-        <a class="btn" href="https://github.com/crazt16/het-tda/releases/latest/download/HET-TDA-windows.zip"><span lang="ko">Windows 실행 파일 (zip, 52 MB)</span><span lang="en">Windows build (zip, 52 MB)</span></a>
+        <a class="btn" href="https://github.com/crazt16/het-tda/releases/latest/download/HET-TDA-windows.zip"><span lang="ko">Windows 정식 버전 (ZIP)</span><span lang="en">Windows release (ZIP)</span></a>
         <a class="btn secondary" href="https://github.com/crazt16/het-tda"><span lang="ko">소스 코드 (GitHub)</span><span lang="en">Source code (GitHub)</span></a>
       </div>
       <p class="note" lang="ko">압축을 풀고 <code>HET-TDA.bat</code>을 실행하면 이 컴퓨터(127.0.0.1)에 서버가 뜨고 브라우저로 연결된다. 입력 데이터는 외부로 전송되지 않는다.</p>
       <p class="note" lang="en">Extract the archive and run <code>HET-TDA.bat</code>: a server starts on this machine (127.0.0.1) and opens in the browser. Input data is not sent anywhere.</p>
+
+      <nav class="het-jump" lang="ko" aria-label="새 알고리즘과 자료">
+        <a href="#early-stop">조기 종료</a><a href="#torsion-overlap">토션 교집합</a><a href="#het-code">코드와 DLL</a><a href="#references">참고문헌</a>
+      </nav>
+      <nav class="het-jump" lang="en" aria-label="Algorithms and resources">
+        <a href="#early-stop-en">Early stopping</a><a href="#torsion-overlap-en">Torsion intersections</a><a href="#het-code-en">Code and DLLs</a><a href="#references">References</a>
+      </nav>
 
       <!-- ================= 한국어 ================= -->
       <div lang="ko">
@@ -59,8 +66,30 @@
         <h3>2.4 큰 입력</h3>
         <p>임계값 아래의 변이 예산을 넘으면 maxmin 방식으로 랜드마크를 고른다. 랜드마크 집합의 덮개 반지름을 <i>r</i>이라 하면 두 필트레이션의 다이어그램 사이의 bottleneck 거리는 2<i>r</i> 이하이므로 [5], 이 상한을 결과와 함께 보고한다.</p>
 
+        <h3 id="early-stop">2.5 고차원 단체를 만들기 전에 멈추기</h3>
+        <p>반경이 커지면 점들이 서로 연결되고, 모든 쌍이 연결된 꼭짓점들은 단체 하나를 이룬다. 이때 어떤 구멍이 지금 메워졌더라도 나중에 다른 구멍이 생길 수 있다. HET는 지정한 차수까지 <strong>이후 모든 반경에서</strong> 구멍이 없다는 충분조건을 찾는다.</p>
+        <p>유리수 계수에서는 그래프 라플라시안 <i>D</i>−<i>A</i>의 두 번째로 작은 고윳값을 쓴다. 정점이 <i>n</i>개이고 최고 차수가 <i>k</i>일 때 Aharoni–Berger–Meshulam의 조건은 <strong class="het-criterion">λ₂ &gt; <i>kn</i>/(<i>k</i>+1)</strong>이다 <a href="#ref7">[7]</a>. 간선이 늘어나면 λ₂가 줄지 않는다. Lew의 조건은 여그래프 라플라시안의 가장 큰 고윳값 <i>k</i>+1개의 합이 <i>n</i>보다 작은지 확인한다 <a href="#ref8">[8]</a>. 등호나 수치 오차가 남은 비교로는 종료하지 않는다.</p>
+        <p>F₂와 정수에서는 별 덮개 <a href="#ref9">[9]</a>, 여그래프의 차수 <a href="#ref10">[10]</a>, 이후에도 같은 순서로 정점을 접을 수 있는 지배 관계 <a href="#ref11">[11]</a>를 이용한다. 예를 들어 H₄를 구할 때 서로 연결된 여섯 정점이 있고 모든 정점이 그중 적어도 다섯을 자신의 닫힌 이웃에 두면 충분하다. 4차 이하 단체의 꼭짓점은 최대 다섯 개다. 각 꼭짓점에서 후보를 하나씩 제외해도 여섯 후보 중 적어도 하나가 남는다. 이 여섯 정점의 닫힌 별은 모든 4차 이하 단체를 덮고 그 합집합은 수축 가능하다.</p>
+        <p class="het-example"><strong>1,000점 예제.</strong> 반경 1.5에서 λ₂=810이고 H₄의 기준은 800이다. 전체 간선 499,500개 중 1.5보다 먼저 들어온 40개로 계산한다. 이 합성 예제에서 유리수 엔진은 양의 차수 단체 232개를 처리해 H₄ 막대 <strong>[1, 1.5)</strong> 하나를 얻는다. 종료 시점에 살아 있던 막대는 바로 그 시점에 닫는다. 보통 H₀에서는 연결 성분 하나를 남긴다.</p>
+
+        <h3 id="torsion-overlap">2.6 두 시각에서 온 토션의 교집합</h3>
+        <p>정수 호몰로지에서 어떤 양의 정수를 곱하면 0이 되는 원소를 토션 원소라 한다. 두 데이터의 시각별 토션 군이 같아도 어느 원소가 나중에 같은 원소로 합쳐지는지는 다를 수 있다. HET는 정수 계산에서 저장한 전이행렬로 이 차이를 추적한다.</p>
+        <p>소수 <i>p</i>와 두 지연 <i>L</i> ≥ ℓ ≥ 0을 정한다. 시각 <i>t</i>에서 <i>p</i>의 거듭제곱을 곱해 0이 되는 원소들의 군을 <i>T</i><sub>t</sub>라 하자. 시각 <i>t</i>−<i>L</i>에서는 그 군 전체를, <i>t</i>−ℓ에서는 <i>p</i>배만 해도 0이 되는 부분을 현재로 보낸다. 두 상의 교집합을 시간에 따라 잇는다.</p>
+        <p class="het-equation" translate="no"><i>I</i><sub>t</sub> = im(<i>T</i><sub>t−L</sub> → <i>T</i><sub>t</sub>) <span>∩ im(<i>T</i><sub>t−ℓ</sub>[<i>p</i>] → <i>T</i><sub>t</sub>)</span></p>
+        <p>교집합은 유한체 F<sub><i>p</i></sub> 위의 벡터 공간이다. 원래 전이 사상이 이 공간들을 이어 주므로 구간으로 분해할 수 있다 <a href="#ref12">[12]</a>, <a href="#ref13">[13]</a>. 이 바코드는 교집합의 변화를 기록하며, 정수 지속 모듈 전체의 분류에는 별도의 조건이 필요하다 <a href="#ref14">[14]</a>.</p>
+        <p><strong>교집합 X와 Y.</strong> H₄에서 <i>p</i>=5, <i>L</i>=2, ℓ=1로 둔다. 시각 3에 오래된 <i>x</i>와 같은 방향으로 <i>z</i>가 들어오면 즉시 만나고, 다른 방향 <i>y</i>로 들어오면 시각 4까지 기다려야 한다.</p>
+        <div class="table-wrap">
+          <table class="data-table het-pair">
+            <caption>시각별 군과 위수 요약이 같은 두 합성 입력</caption>
+            <thead><tr><th scope="col">시각 3의 관계</th><th scope="col">첫째 막대</th><th scope="col">둘째 막대</th></tr></thead>
+            <tbody><tr><th scope="row">X · z = x</th><td>[3, 5)</td><td>[4, 5)</td></tr>
+              <tr><th scope="row">Y · z = y</th><td>[4, 5)</td><td>[4, 5)</td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">같은 검사 조건을 두 데이터에 적용한다는 발상은 랭글랜즈 관련 형식화 자료 <a href="#ref15">[15]</a>를 읽으며 얻었다. 교집합 계산 자체는 유한 아벨군과 선형대수를 이용한다.</p>
+
         <h2 class="pixel">3. 실험</h2>
-        <p>측정은 2코어 가상 머신에서 했다. 표 1의 HET 시간은 현재 엔진(v55)으로 잰 것이고, 비교 도구의 결과는 이전에 다른 2코어 기계에서 100초 제한으로 측정한 기록이다. 표 2는 HET v28과, giotto-ph 0.2.4, RedZeD 0.1.1, Ripser 0.6.15 가운데 가장 빠른 것을 같은 실행에서 측정한 값이며, 모든 경우에 다이어그램이 일치했다. 배수는 데이터, 스케일 상한, 기계에 따라 달라질 수 있다.</p>
+        <p>측정은 2코어 가상 머신에서 했다. 표 1의 HET 시간은 HET v55으로 잰 것이고, 비교 도구의 결과는 이전에 다른 2코어 기계에서 100초 제한으로 측정한 기록이다. 표 2는 HET v28과, giotto-ph 0.2.4, RedZeD 0.1.1, Ripser 0.6.15 가운데 가장 빠른 것을 같은 실행에서 측정한 값이며, 모든 경우에 다이어그램이 일치했다. 배수는 데이터, 스케일 상한, 기계에 따라 달라질 수 있다.</p>
         <div class="table-wrap">
           <table class="data-table">
             <caption>표 1. 높은 차수</caption>
@@ -94,7 +123,7 @@
 
         <h2 class="pixel">4. 한계</h2>
         <ul>
-          <li>계수는 F₂, 필트레이션은 Vietoris–Rips(flag)로 한정된다. 알파 복합체와 Čech 복합체는 다루지 않는다.</li>
+          <li>기본 엔진과 위 속도 비교는 F₂ 계수 기준이다. 별도 계산으로 H₁부터 H₆까지 유리수와 정수 토션을 지원한다. 필트레이션은 Vietoris–Rips 또는 가중 플래그 복합체이다. 알파 복합체와 Čech 복합체는 다루지 않는다.</li>
           <li>변 제거로 복합체가 작아져도, 단체 수가 차수에 대해 조합적으로 늘어나는 성질은 그대로 남는다. 큰 데이터의 높은 차수는 여전히 비싸다.</li>
           <li>표 1에서 비교 도구의 결과는 HET와 다른 기계에서 측정한 기록이다.</li>
           <li>분석 도구의 유의성 표시는 부트스트랩 신뢰 집합 [6]에 근거한 경험적 기준이며, 엄밀한 검정이 아니다.</li>
@@ -102,6 +131,10 @@
 
         <h2 class="pixel">5. 소프트웨어</h2>
         <p>HET TDA는 이 엔진 위의 분석 도구로, 로컬 웹 앱, 명령줄, Python API로 쓸 수 있다. 입력은 점 구름, 거리 행렬, 시계열(지연 임베딩), 그래프(최단 경로 거리 또는 변 가중치)이다. 퍼시스턴스 다이어그램, 바코드, 베티 곡선을 출력하고, 경계 행렬의 축약으로 얻은 대표 사이클을 모든 차수에서 데이터 위에 표시한다. 이 밖에 부트스트랩에 의한 유의성 표시, bottleneck(정확)과 2-Wasserstein 거리, 퍼시스턴스 랜드스케이프와 퍼시스턴스 이미지 같은 벡터화를 제공한다. Windows용 실행 파일은 Python 런타임과 엔진을 포함하며 64비트 Windows 10/11에서 동작한다. macOS와 Linux에서는 소스에서 빌드해 실행한다(g++, C++17).</p>
+        <h3 id="het-code">조기 종료와 교집합 실행</h3>
+        <p><a href="https://github.com/crazt16/het-tda/tree/perf/het-persistence">통합 브랜치</a>의 <a href="https://github.com/crazt16/het-tda/actions/workflows/windows.yml?query=branch%3Aperf%2Fhet-persistence">Windows 빌드</a>에서 <code>HET-TDA-windows</code>를 받는다. GitHub 로그인이 필요할 수 있다. <a href="https://github.com/crazt16/het-tda/tree/windows-dll">공용 DLL</a>과 Python 코드는 같은 빌드를 사용한다. 상단의 정식 버전에 새 기능이 아직 포함되지 않았을 수 있다.</p>
+        <p class="note">아래 사례는 <a href="https://github.com/crazt16/het-tda/commit/2481f6c4f8f5460abf411788e5d12c511da1ff5d">커밋 <code>2481f6c</code></a>로 재현할 수 있다. <a href="https://github.com/crazt16/het-tda/actions/runs/52919658041">이 버전의 빌드 기록</a></p>
+        <p>앱에서 <strong>조기 종료 H4</strong> 또는 <strong>교집합 X와 Y</strong> 예제를 선택한다. 구조 탭에서 유리수 계산은 ABM이나 Lew를 고른다. 비틀림 · 교집합에서는 5, 2, 1을 차례로 입력한다. <a href="https://github.com/crazt16/het-tda/blob/2481f6c4f8f5460abf411788e5d12c511da1ff5d/docs/stopping-and-overlap.md">계산 절차와 판정 조건</a> · <a href="https://github.com/crazt16/het-tda/blob/2481f6c4f8f5460abf411788e5d12c511da1ff5d/examples/stop_overlap.py">재현용 Python 예제</a></p>
       </div>
 
       <!-- ================= English ================= -->
@@ -130,8 +163,30 @@
         <h3>2.4 Large inputs</h3>
         <p>When the number of edges below the threshold exceeds a budget, landmarks are chosen by maxmin sampling. If <i>r</i> is the covering radius of the landmark set, the bottleneck distance between the diagrams of the two filtrations is at most 2<i>r</i> [5], and this bound is reported with the result.</p>
 
+        <h3 id="early-stop-en">2.5 Stopping before enumerating high-dimensional simplices</h3>
+        <p>As the radius grows, edges appear and each clique spans a simplex. A hole can fill in and another one can appear later. HET looks for evidence that homology through the requested degree vanishes <strong>at every later radius</strong>.</p>
+        <p>For rational coefficients, let λ₂ be the second smallest eigenvalue of the unnormalized graph Laplacian <i>D</i>−<i>A</i>. With <i>n</i> vertices and top degree <i>k</i>, the Aharoni–Berger–Meshulam condition is <strong class="het-criterion">λ₂ &gt; <i>kn</i>/(<i>k</i>+1)</strong> <a href="#ref7">[7]</a>. Adding edges cannot decrease λ₂. Lew’s test asks whether the largest <i>k</i>+1 Laplacian eigenvalues of the complement sum to less than <i>n</i> <a href="#ref8">[8]</a>. Equality and inconclusive numerical comparisons do not trigger a cut.</p>
+        <p>For F₂ and integer coefficients, HET uses covers by stars <a href="#ref9">[9]</a>, degree bounds on the complement <a href="#ref10">[10]</a>, and sequences of dominated vertex deletions valid at all later scales <a href="#ref11">[11]</a>. For H₄, suppose six vertices form a clique and every vertex has at least five of them in its closed neighborhood. Any five vertices together miss at most five candidates. The six closed stars therefore cover every simplex through dimension four, and their union is contractible.</p>
+        <p class="het-example"><strong>A 1,000-point example.</strong> At radius 1.5, λ₂ reaches 810, above the H₄ threshold of 800. Only 40 of the 499,500 edges enter strictly before this radius. On this synthetic input the rational engine processes 232 positive-dimensional simplices and returns one H₄ interval, <strong>[1, 1.5)</strong>. Surviving intervals close at the cutoff, except for one component in ordinary H₀.</p>
+
+        <h3 id="torsion-overlap-en">2.6 Intersecting torsion images from two scales</h3>
+        <p>An integral homology class is torsion if some positive multiple vanishes. Two filtrations can have identical torsion groups at each scale while sending earlier classes to different places. HET reuses the transition matrices saved during the integral calculation to detect that difference.</p>
+        <p>Fix a prime <i>p</i> and lags <i>L</i> ≥ ℓ ≥ 0. Let <i>T</i><sub>t</sub> be the <i>p</i>-primary torsion at time <i>t</i>. Take the image of the whole group from the earlier time <i>t</i>−<i>L</i> and the image of the subgroup killed by <i>p</i> from <i>t</i>−ℓ. Intersect both images in the current group.</p>
+        <p class="het-equation" translate="no"><i>I</i><sub>t</sub> = im(<i>T</i><sub>t−L</sub> → <i>T</i><sub>t</sub>) <span>∩ im(<i>T</i><sub>t−ℓ</sub>[<i>p</i>] → <i>T</i><sub>t</sub>)</span></p>
+        <p>These intersections are vector spaces over F<sub><i>p</i></sub>. The transition maps restrict to them, giving an interval barcode <a href="#ref12">[12]</a>, <a href="#ref13">[13]</a>. It describes this derived module. Interval decomposition of the full integral module requires additional hypotheses <a href="#ref14">[14]</a>.</p>
+        <p><strong>Examples X and Y.</strong> Set <i>p</i>=5, <i>L</i>=2 and ℓ=1 in H₄. At time 3 the image of <i>z</i> either meets the older direction <i>x</i> or follows the other direction <i>y</i>. In the second case the intersection stays zero until time 4.</p>
+        <div class="table-wrap">
+          <table class="data-table het-pair">
+            <caption>Two synthetic inputs with the same groups and order summaries</caption>
+            <thead><tr><th scope="col">At time 3</th><th scope="col">First bar</th><th scope="col">Second bar</th></tr></thead>
+            <tbody><tr><th scope="row">X · z = x</th><td>[3, 5)</td><td>[4, 5)</td></tr>
+              <tr><th scope="row">Y · z = y</th><td>[4, 5)</td><td>[4, 5)</td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">The idea of keeping a test fixed across inputs was inspired by work on formalizing a Langlands problem <a href="#ref15">[15]</a>. The intersection algorithm uses finite abelian groups and linear algebra.</p>
+
         <h2 class="pixel">3. Experiments</h2>
-        <p>All runs were on 2-core virtual machines. In Table 1 the HET times are from the current engine (v55), and the results of the other tools are earlier records from a different 2-core machine with a 100 s limit. Table 2 compares HET v28 with the fastest of giotto-ph 0.2.4, RedZeD 0.1.1 and Ripser 0.6.15, measured in the same run; the diagrams agreed in every case. Ratios depend on the data, the scale threshold and the machine.</p>
+        <p>All runs were on 2-core virtual machines. In Table 1 the HET times are from HET v55, and the results of the other tools are earlier records from a different 2-core machine with a 100 s limit. Table 2 compares HET v28 with the fastest of giotto-ph 0.2.4, RedZeD 0.1.1 and Ripser 0.6.15, measured in the same run; the diagrams agreed in every case. Ratios depend on the data, the scale threshold and the machine.</p>
         <div class="table-wrap">
           <table class="data-table">
             <caption>Table 1. High degrees</caption>
@@ -165,7 +220,7 @@
 
         <h2 class="pixel">4. Limitations</h2>
         <ul>
-          <li>Coefficients are F₂ and the filtration is Vietoris–Rips (flag). Alpha and Čech complexes are not covered.</li>
+          <li>The base engine and benchmarks use F₂. Separate computations cover rational persistence and integral torsion in degrees 1–6 for Vietoris–Rips and weighted flag filtrations. Alpha and Čech complexes are not covered.</li>
           <li>Trimming shrinks the complex, but the combinatorial growth of the number of simplices with the degree remains; high degrees on large data are still expensive.</li>
           <li>In Table 1 the other tools were measured on a different machine from HET.</li>
           <li>The significance marks in the analysis tool follow bootstrap confidence sets [6] and are an empirical criterion, not a rigorous test.</li>
@@ -173,9 +228,13 @@
 
         <h2 class="pixel">5. Software</h2>
         <p>HET TDA is an analysis tool built on the engine, usable as a local web application, from the command line and through a Python API. It accepts point clouds, distance matrices, time series (delay embedding) and graphs (shortest-path distances or edge weights). It produces persistence diagrams, barcodes and Betti curves, and draws representative cycles, obtained from the reduction of the boundary matrix, on the data in every degree. It also provides bootstrap significance marks, exact bottleneck and 2-Wasserstein distances, and vectorizations such as persistence landscapes and persistence images. The Windows build bundles a Python runtime and the engine and runs on 64-bit Windows 10/11; on macOS and Linux it is built from source (g++, C++17).</p>
+        <h3 id="het-code-en">Running the new examples</h3>
+        <p>Open a <a href="https://github.com/crazt16/het-tda/actions/workflows/windows.yml?query=branch%3Aperf%2Fhet-persistence">Windows build</a> of the <a href="https://github.com/crazt16/het-tda/tree/perf/het-persistence">integration branch</a> and download the <code>HET-TDA-windows</code> artifact. GitHub may require sign-in. Use the <a href="https://github.com/crazt16/het-tda/tree/windows-dll">public DLLs</a> and Python code from the same build. The release linked above may predate these features.</p>
+        <p class="note">Reproduce the examples with <a href="https://github.com/crazt16/het-tda/commit/2481f6c4f8f5460abf411788e5d12c511da1ff5d">commit <code>2481f6c</code></a>. <a href="https://github.com/crazt16/het-tda/actions/runs/52919658041">Build record for this version</a></p>
+        <p>Choose the H₄ early stopping example or the X and Y intersection examples. In the structure tab, select ABM or Lew for rational persistence. For the torsion intersection enter 5, 2 and 1 in the prime and lag fields. <a href="https://github.com/crazt16/het-tda/blob/2481f6c4f8f5460abf411788e5d12c511da1ff5d/docs/stopping-and-overlap.md">Method and usage</a> · <a href="https://github.com/crazt16/het-tda/blob/2481f6c4f8f5460abf411788e5d12c511da1ff5d/examples/stop_overlap.py">Reproducible Python example</a></p>
       </div>
 
-      <h2 class="pixel"><span lang="ko">참고문헌</span><span lang="en">References</span></h2>
+      <h2 class="pixel" id="references"><span lang="ko">참고문헌</span><span lang="en">References</span></h2>
       <ol class="refs">
         <li>U. Bauer. Ripser: efficient computation of Vietoris–Rips persistence barcodes. <i>J. Appl. Comput. Topol.</i> 5 (2021), 391–423. <a href="https://doi.org/10.1007/s41468-021-00071-5">doi:10.1007/s41468-021-00071-5</a></li>
         <li>J. Burella Pérez, S. Hauke, U. Lupo, M. Caorsi, A. Dassatti. giotto-ph: A Python library for high-performance computation of persistent homology of Vietoris–Rips filtrations. <a href="https://arxiv.org/abs/2107.05412">arXiv:2107.05412</a> (2021).</li>
@@ -183,6 +242,15 @@
         <li>C. Kapulkin, N. Kershaw. RedZeD: Computing persistent homology by reduction to zero differentials. <a href="https://arxiv.org/abs/2606.06310">arXiv:2606.06310</a> (2026).</li>
         <li>F. Chazal, V. de Silva, S. Oudot. Persistence stability for geometric complexes. <i>Geom. Dedicata</i> 173 (2014), 193–214. <a href="https://doi.org/10.1007/s10711-013-9937-z">doi:10.1007/s10711-013-9937-z</a></li>
         <li>B. T. Fasy, F. Lecci, A. Rinaldo, L. Wasserman, S. Balakrishnan, A. Singh. Confidence sets for persistence diagrams. <i>Ann. Statist.</i> 42 (2014), 2301–2339. <a href="https://doi.org/10.1214/14-AOS1252">doi:10.1214/14-AOS1252</a></li>
+        <li id="ref7">R. Aharoni, E. Berger, R. Meshulam. <a href="https://arxiv.org/abs/math/0312482">Eigenvalues and homology of flag complexes and vector representations of graphs</a>, Theorems 1.1–1.2.</li>
+        <li id="ref8">A. Lew. <a href="https://arxiv.org/abs/2307.14496">Laplacian eigenvalues of independence complexes via additive compound matrices</a>, Theorem 1.4, Corollary 1.5.</li>
+        <li id="ref9">J. A. Barmak. <a href="https://arxiv.org/abs/1007.0418">Star clusters in independence complexes of graphs</a>, Lemma 3.2.</li>
+        <li id="ref10">H. Dao, J. Schweig. <a href="https://arxiv.org/abs/1110.2841">Projective Dimension, Graph Domination Parameters, and Independence Complex Homology</a>, Corollaries 6.6–6.7.</li>
+        <li id="ref11">J.-D. Boissonnat, S. Pritam. <a href="https://doi.org/10.4230/LIPIcs.SoCG.2019.55">Computing Persistent Homology of Flag Complexes via Strong Collapses</a>, SoCG 2019, Lemma 2.</li>
+        <li id="ref12">W. Crawley-Boevey. <a href="https://arxiv.org/abs/1210.0819">Decomposition of pointwise finite-dimensional persistence modules</a>.</li>
+        <li id="ref13">U. Bauer, M. Lesnick. <a href="https://arxiv.org/abs/1311.3681">Induced Matchings and the Algebraic Stability of Persistence Barcodes</a>.</li>
+        <li id="ref14">J. Luo, G. Henselman-Petrusek. <a href="https://arxiv.org/abs/2310.07971">Interval Decomposition of Persistence Modules over a Principal Ideal Domain</a>.</li>
+        <li id="ref15">constantterm/gln. <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverse/StatementPart02.lean#L38-L52">SteinbergConverse/StatementPart02.lean</a>, 2e2c0bf, lines 38–52.</li>
       </ol>
     </article>
   </main>
